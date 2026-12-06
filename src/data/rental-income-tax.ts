@@ -83,6 +83,9 @@ export const RENTAL_INCOME_FAQS = {
 const KNESSET_HISTORICAL_REPORT =
   "https://fs.knesset.gov.il/globaldocs/MMM/787f33ac-56d6-ee11-8162-005056aa4246/2_787f33ac-56d6-ee11-8162-005056aa4246_11_20517.pdf";
 
+const KNESSET_HISTORICAL_THRESHOLDS_REPORT =
+  "https://fs.knesset.gov.il/globaldocs/MMM/ecbdd856-8283-e511-80d6-00155d0204d4/2_ecbdd856-8283-e511-80d6-00155d0204d4_11_10093.pdf";
+
 export const RENTAL_INCOME_OFFICIAL_SOURCES = {
   he: {
     title: "מקורות רשמיים למיסוי הכנסות משכר דירה",
@@ -106,6 +109,11 @@ export const RENTAL_INCOME_OFFICIAL_SOURCES = {
       {
         label: "הכנסת, מרכז המחקר והמידע – מיסוי הכנסות משכר דירה והחלת חובת דיווח",
         href: KNESSET_HISTORICAL_REPORT,
+      },
+      {
+        label:
+          "הכנסת, מרכז המחקר והמידע – נתונים על תשלומי מס לרשות המסים בגין השכרת דירות במסלול 10% (2015)",
+        href: KNESSET_HISTORICAL_THRESHOLDS_REPORT,
       },
     ],
   },
@@ -131,6 +139,11 @@ export const RENTAL_INCOME_OFFICIAL_SOURCES = {
       {
         label: "Knesset Research and Information Center – Rental Income Taxation and Reporting",
         href: KNESSET_HISTORICAL_REPORT,
+      },
+      {
+        label:
+          "Knesset Research and Information Center – Data on Tax Payments for Apartment Rentals Under the 10% Track (2015)",
+        href: KNESSET_HISTORICAL_THRESHOLDS_REPORT,
       },
     ],
   },

@@ -86,12 +86,16 @@ test("repairs, capital improvements and the only-home exception remain distinct"
   expect(enText).toContain("NIS 90,000 annually");
 });
 
-test("both articles expose the four supplied authority links and the Knesset report", () => {
+test("both articles expose the four supplied authority links and both Knesset reports", () => {
+  const historicalThresholdsUrl =
+    "https://fs.knesset.gov.il/globaldocs/MMM/ecbdd856-8283-e511-80d6-00155d0204d4/2_ecbdd856-8283-e511-80d6-00155d0204d4_11_10093.pdf";
   for (const locale of ["he", "en"] as const) {
     const links = RENTAL_INCOME_OFFICIAL_SOURCES[locale].links;
-    expect(links).toHaveLength(5);
+    expect(links).toHaveLength(6);
     expect(links.filter((link) => link.href.startsWith("https://www.gov.il/"))).toHaveLength(4);
-    expect(links.filter((link) => link.href.startsWith("https://fs.knesset.gov.il/"))).toHaveLength(1);
+    expect(links.filter((link) => link.href.startsWith("https://fs.knesset.gov.il/"))).toHaveLength(2);
+    expect(links.filter((link) => link.href === historicalThresholdsUrl)).toHaveLength(1);
+    expect(new Set(links.map((link) => link.href)).size).toBe(links.length);
   }
   expect(he?.officialSources).toBe(RENTAL_INCOME_OFFICIAL_SOURCES.he);
   expect(en?.officialSources).toBe(RENTAL_INCOME_OFFICIAL_SOURCES.en);
