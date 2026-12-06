@@ -1,5 +1,6 @@
 import { RELOCATION_FAQS } from "./relocation-residency";
 import { DESTINATION_FAQS } from "./relocation-destinations";
+import { RENTAL_INCOME_EXEMPTION_TABLES, RENTAL_INCOME_FAQS, RENTAL_INCOME_OFFICIAL_SOURCES } from "./rental-income-tax";
 import imgCrypto from "../assets/blog-crypto.webp";
 import imgEquity from "../assets/blog-equity.webp";
 import imgTax from "../assets/blog-tax-planning.webp";
@@ -12,7 +13,7 @@ export type BlogSectionEn = {
   afterTable?: string[];
   faqs?: boolean;
   /** Optional typed comparison table rendered after the paragraphs. */
-  table?: { headers: string[]; rows: string[][] };
+  table?: { headers: string[]; rows: string[][]; dir?: "rtl" | "ltr"; numericColumns?: number[] };
 };
 
 export type BlogPostEn = {
@@ -37,6 +38,7 @@ export type BlogPostEn = {
   /** Article-specific disclaimer overriding the shared one. */
   disclaimer?: string;
   faqs?: { q: string; a: string }[];
+  officialSources?: { title: string; links: { label: string; href: string }[] };
   sections: BlogSectionEn[];
 };
 
@@ -547,6 +549,8 @@ export const BLOG_POSTS_EN: BlogPostEn[] = [
       "israeli-tax-reporting-us-citizens",
     ],
     relatedService: { href: "/en/tax-consulting", label: "Israeli tax advisory" },
+    faqs: [...RENTAL_INCOME_FAQS.en],
+    officialSources: RENTAL_INCOME_OFFICIAL_SOURCES.en,
     sections: [
       {
         h: "Start with the facts, not the route",
@@ -558,6 +562,17 @@ export const BLOG_POSTS_EN: BlogPostEn[] = [
         h: "The exemption framework",
         p: [
           "Residential rent may fall within an exemption framework when the statutory conditions are met. The available exemption can be affected by the total rent, the relevant period and the taxpayer’s circumstances. Because thresholds and rules may change, the current position should be checked for the relevant tax year rather than copied from an old example.",
+          "When total monthly residential rental income exceeds the applicable exemption ceiling but does not exceed twice that ceiling, the partial exemption is reduced by the amount exceeding the ceiling. The taxable portion is therefore not necessarily limited to the excess above the original ceiling. The calculation must use the statutory ceiling and the circumstances applicable to the relevant tax year.",
+        ],
+      },
+      {
+        h: "Israeli Residential Rental Income Tax Exemption Thresholds: 2010–2026",
+        p: [
+          "Israel's monthly tax-exemption ceiling for qualifying residential rental income has changed over time. The table presents the applicable ceiling for each tax year, including the revised thresholds published by the Israel Tax Authority for 2015–2021. Historical reporting must be assessed using the threshold and statutory requirements applicable to the relevant tax year.",
+        ],
+        table: RENTAL_INCOME_EXEMPTION_TABLES.en,
+        afterTable: [
+          "The amounts shown are basic monthly exemption ceilings, not annual limits or separate allowances for each property. The calculation considers relevant aggregate monthly rental income and applicable family-unit rules. Income exceeding the ceiling but not exceeding twice that amount may qualify for a reduced partial exemption. Eligibility is subject to the law applicable to the relevant tax year.",
         ],
       },
       {
@@ -567,15 +582,24 @@ export const BLOG_POSTS_EN: BlogPostEn[] = [
         ],
       },
       {
+        h: "An Exception to the 10% Route: Renting Out Your Only Home",
+        p: [
+          "Section 122(f) of the Israeli Income Tax Ordinance provides a limited exception for qualifying individuals who rent out their only residential property while renting another home in Israel. Subject to the statutory requirements, certain qualifying rental payments may be deducted from the rental income subject to the 10% route.",
+          "The provision may also apply to certain qualifying payments for nursing homes or geriatric hospitals. The deduction is limited to the relevant rental income or NIS 90,000 annually, whichever is lower, and is subject to the statutory requirements. Amounts already deducted elsewhere cannot be deducted again.",
+        ],
+      },
+      {
         h: "The regular tax route",
         p: [
           "Under the regular route, taxable rental income is generally examined together with allowable expenses and the taxpayer’s circumstances. Relevant records may include financing costs, repairs, professional fees, insurance, depreciation information and periods in which the property was not rented, subject to the applicable rules.",
+          "Current repairs and maintenance incurred in producing rental income may qualify as deductible expenses under the applicable rules. Capital improvements and substantial enhancements must be distinguished from ordinary repairs and may require different tax treatment. Depreciation and financing expenses should be reviewed separately.",
         ],
       },
       {
         h: "Reporting and record keeping",
         p: [
           "Keep signed leases, proof of rent received, ownership documents, invoices, financing statements and details of shared ownership. If rent is received through platforms, agents or foreign accounts, retain the complete transaction trail. The reporting method should match the route selected and any wider filing obligation.",
+          "The selected tax route affects reporting and payment obligations. Under the 10% route, tax must generally be reported and paid by January 31 of the following year, subject to the applicable statutory provisions. The regular tax route requires an annual income tax return. Additional filing obligations may arise under other routes depending on the taxpayer's circumstances and total income.",
         ],
       },
       {
@@ -594,6 +618,7 @@ export const BLOG_POSTS_EN: BlogPostEn[] = [
         h: "Shared ownership and family arrangements",
         p: [
           "Shared ownership can affect records, allocation of rent and expenses, and the way the selected route is applied. Keep evidence of ownership percentages, bank receipts, expense payments and arrangements between co-owners. Where a spouse, relative, trust or company is involved, do not assume that the person receiving the cash is automatically the only person relevant to the tax analysis.",
+          "Shared ownership does not automatically entitle each owner to a separate full exemption ceiling. The analysis must consider ownership interests, income attribution and the statutory treatment of rental income received by spouses living together and their minor children, where applicable.",
         ],
       },
       {
@@ -607,6 +632,11 @@ export const BLOG_POSTS_EN: BlogPostEn[] = [
         p: [
           "Before choosing the route and preparing the filing, confirm the property use, total rent, ownership, months rented, deposits, expense records, financing, withholding, advance payments and any sale or refinancing during the year. Reconcile the schedule to bank receipts and signed leases. Document why the route was selected and retain the working papers with the annual return records.",
         ],
+      },
+      {
+        h: "Frequently Asked Questions",
+        p: [],
+        faqs: true,
       },
     ],
   },

@@ -1,5 +1,7 @@
 # Requested updates
 
+- [x] Dec 6 rental income HE/EN content update: exact approved corrections, shared 17-row 2010–2026 table, four matching visible/schema FAQs per article, official-source cards and the two Individuals guide links are implemented. Six related pages return 200; both articles preserve metadata, original dates, Article/Breadcrumb schemas and CTAs, with no overflow at 375/390/430px. All 62 tests and automatic TypeScript/build pass. Knesset PDF returns 200 but is labelled as general background because its extracted text does not substantiate the 2010–2014 values; gov.il blocks automated checks with HTTP 403. Consent, llms and unrelated content unchanged. Do not publish.
+
 - [x] Nov 27 targeted internal links: added the four approved Hebrew links only; existing relocation/crypto links and shared menus preserved. All four destinations are direct canonical 200 live, mobile 375/390/430 clicks pass without overflow/runtime errors; 52 tests pass and automatic build OK. No publication.
 - [ ] English targeted links: blocked because all four requested `/en/blog/...` destinations return 404; awaiting approval to leave pending or prepare articles separately.
 

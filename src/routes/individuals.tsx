@@ -38,10 +38,15 @@ export const Route = createFileRoute("/individuals")({
       instruction="בחרו את הנושא המתאים כדי להגיע לעמוד השירות הרלוונטי."
       groups={INDIVIDUALS_GROUPS_HE.map((group) => group.title === "נכסים והכנסות" ? {
         ...group,
-        items: group.items.flatMap((item) => item.hash === "investments-options-digital-assets" && item.label === "קריפטו ונכסים דיגיטליים" ? [
-          item,
-          { label: "הפקדת כספי קריפטו בבנק בישראל", to: "/blog/crypto-funds-bank-israel" },
-        ] : [item]),
+        items: group.items.flatMap((item) => {
+          if (item.hash === "investments-options-digital-assets" && item.label === "קריפטו ונכסים דיגיטליים") {
+            return [item, { label: "הפקדת כספי קריפטו בבנק בישראל", to: "/blog/crypto-funds-bank-israel" }];
+          }
+          if (item.hash === "real-estate-tax-israel" && item.label === "הכנסות משכר דירה בישראל") {
+            return [item, { label: "מדריך מסלולי מיסוי הכנסות משכר דירה", to: "/blog/rental-income-taxation-israel" }];
+          }
+          return [item];
+        }),
       } : group)}
       ctaLabel="צור קשר →"
       ctaTo="/contact"

@@ -10,6 +10,7 @@ import { BlogInlineContent } from "../components/blog-inline-content";
 import { BlogFaqList } from "../components/blog-faq-list";
 import { RELOCATION_CONTENT } from "../data/relocation-residency";
 import { ARTICLE_CTA_PLACEMENTS, FocusedConversionCta } from "../components/focused-conversion-cta";
+import { GovPortalLinks } from "../components/gov-portal-links";
 
 const ORIGIN = "https://nimrodi.co.il";
 
@@ -233,11 +234,14 @@ function BlogPostPage() {
                   ))}
                 </div>
                 {s.table ? (
-                  <div className="mt-5 overflow-x-auto">
+                  <div className="mt-5 overflow-x-auto" dir={s.table.dir}>
                     <table className="w-full min-w-[36rem] border-collapse text-right text-sm leading-relaxed">
                       <caption className="sr-only">{s.h}</caption>
                       <thead><tr>{s.table.headers.map(header => <th key={header} scope="col" className="border border-border bg-secondary p-3 font-semibold text-primary">{header}</th>)}</tr></thead>
-                      <tbody>{s.table.rows.map((row, index) => <tr key={index}>{row.map((cell, column) => column === 0 ? <th key={column} scope="row" className="border border-border p-3 font-semibold text-foreground"><BlogInlineContent text={cell} /></th> : <td key={column} className="border border-border p-3 text-muted-foreground"><BlogInlineContent text={cell} /></td>)}</tr>)}</tbody>
+                      <tbody>{s.table.rows.map((row, index) => <tr key={index}>{row.map((cell, column) => {
+                        const cellDir = s.table?.numericColumns?.includes(column) ? "ltr" : undefined;
+                        return column === 0 ? <th key={column} scope="row" dir={cellDir} className="border border-border p-3 font-semibold text-foreground"><BlogInlineContent text={cell} /></th> : <td key={column} dir={cellDir} className="border border-border p-3 text-muted-foreground"><BlogInlineContent text={cell} /></td>;
+                      })}</tr>)}</tbody>
                     </table>
                   </div>
                 ) : null}
@@ -278,6 +282,14 @@ function BlogPostPage() {
                 ))}
               </div>
             </section>
+          ) : null}
+
+          {post.officialSources ? (
+            <GovPortalLinks
+              title={post.officialSources.title}
+              links={post.officialSources.links}
+              lang="he"
+            />
           ) : null}
 
           {post.relatedService ? (

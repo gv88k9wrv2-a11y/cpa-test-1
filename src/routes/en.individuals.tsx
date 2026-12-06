@@ -36,7 +36,13 @@ export const Route = createFileRoute("/en/individuals")({
       h1="Individuals & Self-Employed"
       intro="Israeli tax and reporting services for individuals and self-employed clients, including annual returns, capital declarations, crypto, rental income, relocation, voluntary disclosure and employee tax refunds."
       instruction="Choose the topic that best matches your needs to reach the relevant service page."
-      groups={INDIVIDUALS_GROUPS_EN}
+      groups={INDIVIDUALS_GROUPS_EN.map((group) => group.title === "Assets & Income" ? {
+        ...group,
+        items: group.items.flatMap((item) => item.hash === "real-estate-tax-israel" && item.label === "Rental Income in Israel" ? [
+          item,
+          { label: "Israeli Rental Income Tax Guide", to: "/en/blog/israeli-rental-income-tax-reporting" },
+        ] : [item]),
+      } : group)}
       ctaLabel="Contact Us →"
       ctaTo="/en/contact"
     />
