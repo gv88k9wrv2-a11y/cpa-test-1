@@ -176,7 +176,7 @@ export function LeadForm({ lang = "he", serviceName, persistVoluntaryInquiry = f
   const dir = lang === "he" ? "rtl" : "ltr";
   const align = lang === "he" ? "text-right" : "text-left";
 
-  const pageUrl = () => (typeof window === "undefined" ? "" : window.location.href);
+  const pageUrl = () => (typeof window === "undefined" ? "" : `${window.location.origin}${window.location.pathname}`);
 
   const buildBody = () =>
     (pte ? `${pte.label}: ${pte.value}\n` : "") +
