@@ -350,6 +350,7 @@ function BlogPostPageEn() {
 
           {!relocation ? relatedService : null}
 
+          {conversion?.topic !== "pte" ? (
           <div className="mt-14 rounded-2xl bg-primary p-8 text-center text-primary-foreground">
             <h2 className="font-display text-2xl font-bold">
               {relocation?.ctaHeadline ?? "Need help with an Israeli accounting or tax matter?"}
@@ -377,6 +378,7 @@ function BlogPostPageEn() {
               </Link>
             </div>
           </div>
+          ) : null}
 
           {/* Professional disclaimer */}
 

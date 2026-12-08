@@ -319,6 +319,7 @@ function BlogPostPage() {
           {/* Required on all professional-content pages. Do not remove or duplicate. */}
           {!relocation ? <ProfessionalDisclaimer lang="he" text={post.disclaimer} className="mt-10" /> : null}
 
+          {conversion?.topic !== "pte" ? (
           <div className="mt-14 rounded-2xl bg-primary p-8 text-center text-primary-foreground">
             <h2 className="font-display text-2xl font-bold">{relocation?.ctaHeadline ?? "רוצים לשוחח על המצב הספציפי שלכם?"}</h2>
             <p className="mx-auto mt-3 max-w-xl text-primary-foreground/80">
@@ -344,6 +345,7 @@ function BlogPostPage() {
               </Link>
             </div>
           </div>
+          ) : null}
 
           {relocation ? <ProfessionalDisclaimer lang="he" text={post.disclaimer} className="mt-10" /> : null}
 

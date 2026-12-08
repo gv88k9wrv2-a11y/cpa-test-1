@@ -7,6 +7,8 @@ import { LeadForm } from "../components/lead-form";
 import { ContactFormAnchor } from "../components/contact-form-anchor";
 
 export const Route = createFileRoute("/contact")({
+  validateSearch: (search: Record<string, unknown>): { topic?: "pte" } =>
+    search["topic"] === "pte" ? { topic: "pte" } : {},
   head: () => ({
     meta: [
       { name: "twitter:title", content: "צור קשר עם נמרודי ושות׳ | רואי חשבון בהרצליה פיתוח" },
@@ -39,6 +41,7 @@ export const Route = createFileRoute("/contact")({
 });
 
 function ContactPage() {
+  const { topic } = Route.useSearch();
   return (
     <div className="min-h-screen bg-background">
       <SiteHeader />
@@ -118,7 +121,7 @@ function ContactPage() {
         </section>
 
         <div id="contact-form" className="scroll-mt-24">
-          <LeadForm lang="he" serviceName="יצירת קשר" />
+          <LeadForm lang="he" serviceName="יצירת קשר" {...(topic ? { topic } : {})} />
         </div>
       </main>
 

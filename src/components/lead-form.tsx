@@ -143,7 +143,13 @@ function deriveServiceName(lang: Lang): string {
   return pretty || map["/"] || (lang === "he" ? "האתר" : "Website");
 }
 
-export function LeadForm({ lang = "he", serviceName, persistVoluntaryInquiry = false }: { lang?: Lang; serviceName?: string; persistVoluntaryInquiry?: boolean }) {
+export const PTE_TOPIC_COPY = {
+  he: { label: "נושא הפנייה", value: "מפעל טכנולוגי מועדף (PTE)", subject: "פנייה חדשה מהאתר | מפעל טכנולוגי מועדף (PTE)", field: "נושא_הפנייה" },
+  en: { label: "Inquiry Topic", value: "Preferred Technological Enterprise (PTE)", subject: "New Website Inquiry | Preferred Technological Enterprise (PTE)", field: "Inquiry_Topic" },
+} as const;
+
+export function LeadForm({ lang = "he", serviceName, persistVoluntaryInquiry = false, topic }: { lang?: Lang; serviceName?: string; persistVoluntaryInquiry?: boolean; topic?: "pte" }) {
+  const pte = topic === "pte" ? PTE_TOPIC_COPY[lang] : undefined;
   const storeInquiry = useServerFn(storeVoluntaryInquiry);
   const inquiryId = useRef<string | null>(null);
   const sending = useRef(false);
@@ -173,12 +179,13 @@ export function LeadForm({ lang = "he", serviceName, persistVoluntaryInquiry = f
   const pageUrl = () => (typeof window === "undefined" ? "" : window.location.href);
 
   const buildBody = () =>
-    lang === "he"
+    (pte ? `${pte.label}: ${pte.value}\n` : "") +
+    (lang === "he"
       ? `תחום / שירות: ${source}\nכתובת עמוד: ${pageUrl()}\n\nפנייה חדשה מהאתר\n\nשם: ${form.name}\nחברה: ${form.company || "—"}\nאימייל: ${form.email}\nטלפון: ${form.phone}\n\nהודעה:\n${form.message}\n\nאישור תנאי שימוש ומדיניות פרטיות: כן\n`
-      : `Service / Page: ${source}\nPage URL: ${pageUrl()}\n\nNew inquiry from the website\n\nName: ${form.name}\nCompany: ${form.company || "—"}\nEmail: ${form.email}\nPhone: ${form.phone}\n\nMessage:\n${form.message}\n\nTerms of Use & Privacy Policy consent: yes\n`;
+      : `Service / Page: ${source}\nPage URL: ${pageUrl()}\n\nNew inquiry from the website\n\nName: ${form.name}\nCompany: ${form.company || "—"}\nEmail: ${form.email}\nPhone: ${form.phone}\n\nMessage:\n${form.message}\n\nTerms of Use & Privacy Policy consent: yes\n`);
 
   const buildSubject = () =>
-    lang === "he" ? `פנייה [${source}] – ${form.name}` : `Inquiry [${source}] – ${form.name}`;
+    pte ? pte.subject : lang === "he" ? `פנייה [${source}] – ${form.name}` : `Inquiry [${source}] – ${form.name}`;
 
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -235,6 +242,7 @@ export function LeadForm({ lang = "he", serviceName, persistVoluntaryInquiry = f
           [lang === "he" ? "שירות_או_עמוד" : "Service_or_Page"]: source,
           [lang === "he" ? "כתובת_עמוד" : "Page_URL"]: pageUrl(),
           page: pageUrl(),
+          ...(pte ? { [pte.field]: pte.value } : {}),
           botcheck: false,
         }),
       });
@@ -242,7 +250,7 @@ export function LeadForm({ lang = "he", serviceName, persistVoluntaryInquiry = f
       if (!res.ok || !json.success) throw new Error(`send failed ${res.status}`);
 
       try {
-        sendAnalyticsEvent("form_submission", { form_id: "lead_form", language: lang });
+        sendAnalyticsEvent("form_submission", { form_id: "lead_form", language: lang, ...(pte ? { topic: "pte" } : {}) });
       } catch {
         /* noop */
       }

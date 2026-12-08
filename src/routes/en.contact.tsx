@@ -14,6 +14,8 @@ import { ContactFormAnchor } from "../components/contact-form-anchor";
 const BASE = "https://nimrodi.co.il";
 
 export const Route = createFileRoute("/en/contact")({
+  validateSearch: (search: Record<string, unknown>): { topic?: "pte" } =>
+    search["topic"] === "pte" ? { topic: "pte" } : {},
   head: () => ({
     meta: [
       { name: "twitter:title", content: "Contact Nimrodi & Co." },
@@ -44,6 +46,7 @@ export const Route = createFileRoute("/en/contact")({
 });
 
 function ContactEn() {
+  const { topic } = Route.useSearch();
   return (
     <div className="min-h-screen bg-background">
       <SiteHeaderEn />
@@ -122,7 +125,7 @@ function ContactEn() {
         </section>
 
         <div id="contact-form" className="scroll-mt-24">
-          <LeadForm lang="en" serviceName="Contact Us" />
+          <LeadForm lang="en" serviceName="Contact Us" {...(topic ? { topic } : {})} />
         </div>
       </main>
       <SiteFooterEn />

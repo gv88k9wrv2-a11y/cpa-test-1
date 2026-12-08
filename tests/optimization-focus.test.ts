@@ -44,7 +44,8 @@ describe("approved local-search and conversion optimization", () => {
     expect(Object.keys(ARTICLE_CTA_PLACEMENTS.he)).toEqual([
       "relocation-tax-residency-israel",
       "self-employed-vs-company-israel",
+      "preferred-technological-enterprise",
     ]);
-    expect(Object.keys(ARTICLE_CTA_PLACEMENTS.en)).toEqual(["relocation-tax-residency"]);
+    expect(Object.keys(ARTICLE_CTA_PLACEMENTS.en)).toEqual(["relocation-tax-residency", "preferred-technological-enterprise"]);
   });
 });
