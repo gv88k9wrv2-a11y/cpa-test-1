@@ -5,17 +5,17 @@ import { COMPANIES_GROUPS_HE } from "../data/nav-content";
 
 const BASE = "https://nimrodi.co.il";
 const DESCRIPTION =
-  "שירותי ביקורת, חשבונאות, מס, שכר וניהול כספים לחברות ישראליות, סטארטאפים וחברות זרות הפועלות בישראל. הכירו את מסלולי השירות ופנו למשרד לשיחת היכרות כעת.";
+  "שירותי רואה חשבון לחברות בע״מ וסטארטאפים: ביקורת דוחות כספיים, הנהלת חשבונות, מס, שכר וליווי פיננסי. נמרודי ושות׳ בהרצליה פיתוח. לתיאום פגישה.";
 
 export const Route = createFileRoute("/companies")({
   head: () => ({
     meta: [
-      { name: "twitter:title", content: "חברות וסטארטאפים | נמרודי ושות׳ רואי חשבון" },
+      { name: "twitter:title", content: "רואה חשבון לחברות בע״מ וסטארטאפים | נמרודי ושות׳" },
       { name: "twitter:description", content: DESCRIPTION },
       { property: "og:locale", content: "he_IL" },
-      { title: "חברות וסטארטאפים | נמרודי ושות׳ רואי חשבון" },
+      { title: "רואה חשבון לחברות בע״מ וסטארטאפים | נמרודי ושות׳" },
       { name: "description", content: DESCRIPTION },
-      { property: "og:title", content: "חברות וסטארטאפים | נמרודי ושות׳ רואי חשבון" },
+      { property: "og:title", content: "רואה חשבון לחברות בע״מ וסטארטאפים | נמרודי ושות׳" },
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

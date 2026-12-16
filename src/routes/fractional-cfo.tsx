@@ -50,19 +50,19 @@ const FAQS = [
 export const Route = createFileRoute("/fractional-cfo")({
   head: () => ({
     meta: [
-      { name: "twitter:title", content: "CFO במיקור חוץ להייטק וסטארטאפים | ניהול כספים חיצוני | נמרודי רואי חשבון" },
-      { name: "twitter:description", content: "שירותי CFO במיקור חוץ לחברות צמיחה וסטארטאפים בהובלת רו״ח שלמה נמרודי. בניית תקציב, גיוסי הון, מודלים פיננסיים, דיווחי בורד וליווי משקיעים. שיחת ייעוץ אישית." },
+      { name: "twitter:title", content: "CFO במיקור חוץ לסטארטאפים | נמרודי ושות׳" },
+      { name: "twitter:description", content: "סמנכ״ל כספים במיקור חוץ (Fractional CFO) לחברות וסטארטאפים: תקציב, תזרים מזומנים, תחזיות, דיווח למשקיעים וליווי פיננסי לפי צורכי החברה." },
       { property: "og:locale", content: "he_IL" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { title: "CFO במיקור חוץ להייטק וסטארטאפים | ניהול כספים חיצוני | נמרודי רואי חשבון" },
+      { title: "CFO במיקור חוץ לסטארטאפים | נמרודי ושות׳" },
       {
         name: "description",
         content:
-          "שירותי CFO במיקור חוץ לחברות צמיחה וסטארטאפים בהובלת רו״ח שלמה נמרודי. בניית תקציב, גיוסי הון, מודלים פיננסיים, דיווחי בורד וליווי משקיעים. שיחת ייעוץ אישית.",
+          "סמנכ״ל כספים במיקור חוץ (Fractional CFO) לחברות וסטארטאפים: תקציב, תזרים מזומנים, תחזיות, דיווח למשקיעים וליווי פיננסי לפי צורכי החברה.",
       },
-      { property: "og:title", content: "CFO במיקור חוץ להייטק וסטארטאפים | ניהול כספים חיצוני | נמרודי רואי חשבון" },
-      { property: "og:description", content: "שירותי CFO במיקור חוץ לחברות צמיחה וסטארטאפים בהובלת רו״ח שלמה נמרודי. בניית תקציב, גיוסי הון, מודלים פיננסיים, דיווחי בורד וליווי משקיעים. שיחת ייעוץ אישית." },
+      { property: "og:title", content: "CFO במיקור חוץ לסטארטאפים | נמרודי ושות׳" },
+      { property: "og:description", content: "סמנכ״ל כספים במיקור חוץ (Fractional CFO) לחברות וסטארטאפים: תקציב, תזרים מזומנים, תחזיות, דיווח למשקיעים וליווי פיננסי לפי צורכי החברה." },
       { property: "og:url", content: "https://nimrodi.co.il/fractional-cfo" },
       { property: "og:image", content: "https://nimrodi.co.il/og-image.jpg" },
       { property: "og:image:width", content: "1200" },

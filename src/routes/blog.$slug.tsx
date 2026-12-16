@@ -43,14 +43,17 @@ export const Route = createFileRoute("/blog/$slug")({
       };
     }
     const { post } = loaderData;
+    const socialTitle = post.slug === "relocation-tax-residency-israel" || post.slug === "self-employed-vs-company-israel"
+      ? post.metaTitle ?? post.title
+      : post.title;
     return {
       meta: [
-      { name: "twitter:title", content: post.title },
+      { name: "twitter:title", content: socialTitle },
       { name: "twitter:description", content: toMetaDescription(post.metaDescription ?? post.excerpt) },
       { property: "og:locale", content: "he_IL" },
         { title: post.metaTitle?.includes("|") ? post.metaTitle : `${post.metaTitle ?? post.title} | נמרודי ושות׳` },
         { name: "description", content: toMetaDescription(post.metaDescription ?? post.excerpt) },
-        { property: "og:title", content: post.title },
+        { property: "og:title", content: socialTitle },
         { property: "og:description", content: toMetaDescription(post.metaDescription ?? post.excerpt) },
         { property: "og:type", content: "article" },
         { name: "twitter:card", content: "summary_large_image" },

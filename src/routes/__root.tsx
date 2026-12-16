@@ -150,13 +150,6 @@ const ORG_JSONLD = {
     addressRegion: "מחוז תל אביב",
     addressCountry: "IL",
   },
-  aggregateRating: {
-    "@type": "AggregateRating",
-    ratingValue: "5.0",
-    reviewCount: 72,
-    bestRating: "5",
-    worstRating: "1",
-  },
   geo: {
     "@type": "GeoCoordinates",
     latitude: 32.1624,

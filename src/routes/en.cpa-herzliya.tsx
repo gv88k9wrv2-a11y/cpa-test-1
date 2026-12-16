@@ -50,8 +50,8 @@ const FAQS = [
   },
 ];
 
-export const HERZLIYA_TITLE_EN = "CPA in Herzliya & Herzliya Pituach | Nimrodi & Co.";
-export const HERZLIYA_DESCRIPTION_EN = "CPA in Herzliya Pituach: Nimrodi & Co. at 16 Galgalei HaPlada advises companies, startups and businesses on tax, audit and accounting. Call +972 9-958-2211.";
+export const HERZLIYA_TITLE_EN = "CPA Firm in Herzliya Pituach | Nimrodi & Co.";
+export const HERZLIYA_DESCRIPTION_EN = "CPA firm in Herzliya Pituach, Israel. Accounting, audit, tax and payroll services for companies, startups and independent businesses. Call +972-9-958-2211.";
 
 export const Route = createFileRoute("/en/cpa-herzliya")({
   head: () => ({
