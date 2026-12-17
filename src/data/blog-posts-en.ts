@@ -60,12 +60,13 @@ export const BLOG_POSTS_EN: BlogPostEn[] = [
       label: "CPA services for startups and tech ventures in Israel",
     },
     title: "Preferred Technological Enterprise (PTE): Tax Incentives Guide for Israeli Tech Companies",
-    metaTitle: "Preferred Technological Enterprise (PTE) Israel: Tax Guide | Nimrodi & Co.",
+    metaTitle: "Israel PTE Tax Incentives: Eligibility Guide | Nimrodi & Co.",
     excerpt:
       "Israel's Law for the Encouragement of Capital Investments provides technology companies, software ventures, and startups with the opportunity to benefit from reduced corporate tax rates, which may apply where statutory requirements are satisfied, alongside reduced dividend withholding tax. Eligibility depends on R&D expenditure tests, qualified intellectual property (IP), international competitiveness, and application of the OECD Nexus approach. This guide reviews key eligibility criteria, calculation mechanics, and reporting requirements with the Israel Tax Authority.",
     metaDescription:
-      "Eligibility criteria and tax incentives under Israel's Preferred Technological Enterprise (PTE) regime, including Nexus rules, R&D requirements, dividend taxation and reporting.",
+      "Israel's Preferred Technological Enterprise (PTE) regime: eligibility tests, reduced corporate tax, Nexus rules, R&D and dividend aspects. Contact us to review.",
     date: "2026-10-19",
+    modifiedDate: "2026-11-25",
     readMin: 11,
     category: "Corporate & Tech Tax",
     image: imgStartups,

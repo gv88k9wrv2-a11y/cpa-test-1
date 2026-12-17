@@ -43,7 +43,7 @@ export const Route = createFileRoute("/blog/$slug")({
       };
     }
     const { post } = loaderData;
-    const socialTitle = post.slug === "relocation-tax-residency-israel" || post.slug === "self-employed-vs-company-israel"
+    const socialTitle = post.slug === "relocation-tax-residency-israel" || post.slug === "self-employed-vs-company-israel" || post.slug === "preferred-technological-enterprise"
       ? post.metaTitle ?? post.title
       : post.title;
     return {
@@ -200,7 +200,7 @@ function BlogPostPage() {
               })}
             </span>
             <span aria-hidden="true">·</span>
-            {post.modifiedDate ? <span>עודכן: {new Date(post.modifiedDate).toLocaleDateString("he-IL", { month: "long", year: "numeric" })}</span> : null}
+            {post.modifiedDate ? <span>{post.slug === "preferred-technological-enterprise" ? "עודכן לאחרונה: 25 בנובמבר 2026" : <>עודכן: {new Date(post.modifiedDate).toLocaleDateString("he-IL", { month: "long", year: "numeric" })}</>}</span> : null}
             <span className="inline-flex items-center gap-1.5">
               <Clock className="h-3.5 w-3.5" aria-hidden />
               {post.readMin} דק׳ קריאה

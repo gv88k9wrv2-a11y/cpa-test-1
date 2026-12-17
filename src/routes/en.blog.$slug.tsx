@@ -45,14 +45,15 @@ export const Route = createFileRoute("/en/blog/$slug")({
     }
     const { post } = loaderData;
     const url = `${ORIGIN}/en/blog/${params.slug}`;
+    const socialTitle = post.slug === "preferred-technological-enterprise" ? post.metaTitle ?? post.title : post.title;
     return {
       meta: [
-      { name: "twitter:title", content: post.title },
+      { name: "twitter:title", content: socialTitle },
       { name: "twitter:description", content: toMetaDescription(post.metaDescription ?? post.excerpt) },
       { property: "og:locale", content: "en_US" },
         { title: post.metaTitle?.includes("|") ? post.metaTitle : `${post.metaTitle ?? post.title} | Nimrodi & Co.` },
         { name: "description", content: toMetaDescription(post.metaDescription ?? post.excerpt) },
-        { property: "og:title", content: post.title },
+        { property: "og:title", content: socialTitle },
         { property: "og:description", content: toMetaDescription(post.metaDescription ?? post.excerpt) },
         { property: "og:type", content: "article" },
         { property: "og:url", content: url },
@@ -238,7 +239,7 @@ function BlogPostPageEn() {
               })}
             </span>
             <span aria-hidden="true">·</span>
-            {post.modifiedDate && !relocation ? <span>Updated: {new Date(post.modifiedDate).toLocaleDateString("en-US", { month: "long", year: "numeric" })}</span> : null}
+            {post.modifiedDate && !relocation ? <span>{post.slug === "preferred-technological-enterprise" ? "Last updated: 25 November 2026" : <>Updated: {new Date(post.modifiedDate).toLocaleDateString("en-US", { month: "long", year: "numeric" })}</>}</span> : null}
             <span className="inline-flex items-center gap-1.5">
               <Clock className="h-3.5 w-3.5" aria-hidden />
               {post.readMin} min read
