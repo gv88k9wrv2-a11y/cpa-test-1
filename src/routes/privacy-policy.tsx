@@ -15,6 +15,8 @@ export const Route = createFileRoute("/privacy-policy")({
       {"name": "twitter:title", "content": "מדיניות פרטיות | נמרודי ושות׳ – רואי חשבון"},
       {"name": "twitter:description", "content": "מדיניות פרטיות של נמרודי ושות׳ רואי חשבון: איסוף מידע, מטרות השימוש, ספקי שירות, עוגיות, אבטחה וזכויות הפונים בהתאם לדין. קראו את המדיניות המלאה באתר המשרד."},
       {"name": "twitter:card", "content": "summary_large_image"},
+      { property: "og:image", content: "https://nimrodi.co.il/og-image.jpg" },
+      { name: "twitter:image", content: "https://nimrodi.co.il/og-image.jpg" },
       {"name": "robots", "content": "index, follow"},
     ],
     links: [

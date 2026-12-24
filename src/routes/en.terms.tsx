@@ -15,6 +15,8 @@ export const Route = createFileRoute("/en/terms")({
       {"name": "twitter:title", "content": "Terms of Use | Nimrodi & Co. CPA"},
       {"name": "twitter:description", "content": "Terms of Use for Nimrodi & Co. Certified Public Accountants: website enquiries, service routes, privacy, documents and professional engagement. Read the terms."},
       {"name": "twitter:card", "content": "summary_large_image"},
+      { property: "og:image", content: "https://nimrodi.co.il/og-image.jpg" },
+      { name: "twitter:image", content: "https://nimrodi.co.il/og-image.jpg" },
       {"name": "robots", "content": "index, follow"},
     ],
     links: [

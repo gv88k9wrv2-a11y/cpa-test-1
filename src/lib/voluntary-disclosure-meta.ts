@@ -20,6 +20,8 @@ export function voluntaryDisclosureHead(lang: "he" | "en") {
       { property: "og:type", content: "website" },
       { property: "og:url", content: url },
       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:image", content: "https://nimrodi.co.il/og-image.jpg" },
+      { name: "twitter:image", content: "https://nimrodi.co.il/og-image.jpg" },
     ],
     links: [
       { rel: "canonical", href: url },

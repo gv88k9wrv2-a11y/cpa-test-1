@@ -15,6 +15,8 @@ export const Route = createFileRoute("/terms")({
       {"name": "twitter:title", "content": "תנאי שימוש | נמרודי ושות׳ – רואי חשבון"},
       {"name": "twitter:description", "content": "תנאי שימוש באתר נמרודי ושות׳ רואי חשבון: מידע כללי, פניות ושאלוני שירות, פרטיות, מסמכים, אחריות והתקשרות מקצועית בהתאם לדין. קראו את התנאים המלאים באתר המשרד."},
       {"name": "twitter:card", "content": "summary_large_image"},
+      { property: "og:image", content: "https://nimrodi.co.il/og-image.jpg" },
+      { name: "twitter:image", content: "https://nimrodi.co.il/og-image.jpg" },
       {"name": "robots", "content": "index, follow"},
     ],
     links: [

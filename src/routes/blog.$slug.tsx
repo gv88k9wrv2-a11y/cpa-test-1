@@ -57,6 +57,8 @@ export const Route = createFileRoute("/blog/$slug")({
         { property: "og:description", content: toMetaDescription(post.metaDescription ?? post.excerpt) },
         { property: "og:type", content: "article" },
         { name: "twitter:card", content: "summary_large_image" },
+        { property: "og:image", content: "https://nimrodi.co.il/og-image.jpg" },
+        { name: "twitter:image", content: "https://nimrodi.co.il/og-image.jpg" },
         { property: "og:url", content: `${ORIGIN}/blog/${params.slug}` },
         { property: "article:published_time", content: post.date },
         { property: "article:section", content: post.category },

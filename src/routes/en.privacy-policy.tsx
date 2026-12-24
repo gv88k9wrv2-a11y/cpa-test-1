@@ -15,6 +15,8 @@ export const Route = createFileRoute("/en/privacy-policy")({
       {"name": "twitter:title", "content": "Privacy Policy | Nimrodi & Co. CPA"},
       {"name": "twitter:description", "content": "Privacy Policy for Nimrodi & Co. Certified Public Accountants: data collection, service providers, analytics, security and privacy rights. Read the full policy."},
       {"name": "twitter:card", "content": "summary_large_image"},
+      { property: "og:image", content: "https://nimrodi.co.il/og-image.jpg" },
+      { name: "twitter:image", content: "https://nimrodi.co.il/og-image.jpg" },
       {"name": "robots", "content": "index, follow"},
     ],
     links: [
