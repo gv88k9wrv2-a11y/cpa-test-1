@@ -224,7 +224,7 @@ function TeamPage() {
             <p className="mx-auto mt-3 max-w-xl text-sm text-primary-foreground/80">
               המשרד נמצא בהרצליה פיתוח ומלווה לקוחות מכל הארץ –{" "}
               <Link
-                to="/cpa-herzliya"
+                to="/"
                 className="font-semibold text-gold underline decoration-gold/60 underline-offset-4 hover:text-gold-text"
               >
                 רואה חשבון בהרצליה – נמרודי ושות׳
@@ -232,7 +232,7 @@ function TeamPage() {
             </p>
             <div className="mt-6 flex flex-wrap justify-center gap-3">
               <Link
-                to="/cpa-herzliya"
+                to="/"
                 className="inline-flex min-h-12 items-center gap-2 rounded-md bg-gold px-6 py-3 font-semibold text-gold-foreground hover:brightness-95"
               >
                 רואה חשבון בהרצליה →

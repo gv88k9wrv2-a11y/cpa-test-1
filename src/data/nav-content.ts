@@ -106,7 +106,7 @@ export const SERVICES_GROUPS_HE: NavGroup[] = [
       { label: "גילוי מרצון והסדרה יזומה", to: "/voluntary-disclosure" },
       { label: "מיסוי בין־לאומי", to: "/cpa-international" },
       { label: "מנהל כספים במיקור חוץ (Fractional CFO)", to: "/fractional-cfo" },
-      { label: "רואה חשבון בהרצליה פיתוח", to: "/cpa-herzliya" },
+      { label: "המשרד בהרצליה פיתוח", to: "/cpa-herzliya" },
       { label: "לכל השירותים", to: "/services" },
     ],
   },

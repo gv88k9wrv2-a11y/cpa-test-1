@@ -148,7 +148,7 @@ const SERVICE_GROUPS: { label: string; items: ServiceItem[] }[] = [
       },
       {
         to: "/cpa-herzliya",
-        label: "רואה חשבון בהרצליה פיתוח",
+        label: "המשרד בהרצליה פיתוח",
         desc: "שירות במשרד בהרצליה פיתוח או מרחוק",
         icon: MapPin,
       },

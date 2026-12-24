@@ -24,7 +24,7 @@ export const HOME_CONTENT: Record<"he" | "en", HomeContent> = {
     dir: "rtl",
     hero: {
       eyebrow: "משרד רואי חשבון בוטיק · הרצליה פיתוח · משנת 2000",
-      h1: "ראיית חשבון, מס וניהול כספים לחברות, ליחידים ולעצמאים",
+      h1: "ראיית חשבון, מס וניהול כספים בהרצליה פיתוח – לחברות, ליחידים ולעצמאים",
       paragraph:
         "נמרודי ושות׳ מעניק שירותי חשבונאות, ביקורת, מס ודיווח בישראל, בהתאם לצורכי הלקוח ולהיקף ההתקשרות.",
       buttons: [
@@ -62,7 +62,7 @@ export const HOME_CONTENT: Record<"he" | "en", HomeContent> = {
         { label: "יש לי הכנסות משכר דירה", to: "/tax-consulting", hash: "real-estate-tax-israel" },
         { label: "אני לפני רילוקיישן או חזרה לישראל", to: "/cpa-international" },
         { label: "אני עצמאי וצריך דיווח או דוח שנתי", to: "/cpa-freelancers" },
-        { label: "אני מחפש רואה חשבון בהרצליה", to: "/cpa-herzliya" },
+        { label: "אני רוצה להיפגש במשרד בהרצליה פיתוח", to: "/cpa-herzliya" },
       ],
     },
     trust: {
@@ -84,7 +84,7 @@ export const HOME_CONTENT: Record<"he" | "en", HomeContent> = {
           { label: "חשבות שכר", to: "/payroll" },
           { label: "סטארטאפים וחברות טכנולוגיה", to: "/cpa-startups" },
           { label: "מנהל כספים במיקור חוץ (Fractional CFO)", to: "/fractional-cfo" },
-          { label: "רואה חשבון בהרצליה", to: "/cpa-herzliya" },
+          { label: "המשרד בהרצליה פיתוח", to: "/cpa-herzliya" },
         ],
       },
       {

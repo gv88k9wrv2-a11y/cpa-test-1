@@ -314,7 +314,7 @@ function BlogPostPage() {
                   to="/cpa-herzliya"
                   className="font-semibold text-primary hover:text-gold-text hover:underline"
                 >
-                  רואה חשבון בהרצליה פיתוח
+                  המשרד בהרצליה פיתוח
                 </Link>
               </p>
             </aside>

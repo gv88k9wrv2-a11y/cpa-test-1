@@ -1,6 +1,6 @@
 import { EXPANDED_FAQS } from "../data/expanded-faqs";
 import { buildBreadcrumbJsonLd } from "../lib/meta";
-import { createFileRoute } from "@tanstack/react-router";
+import { Link, createFileRoute } from "@tanstack/react-router";
 import { MapPin } from "lucide-react";
 import { ServiceLanding, buildFaqJsonLd } from "../components/service-landing";
 import heroImg from "../assets/service-startups.webp";
@@ -49,8 +49,8 @@ const FAQS = [
   },
 ];
 
-export const HERZLIYA_TITLE = "רואה חשבון בהרצליה פיתוח: מס וביקורת | נמרודי ושות׳";
-export const HERZLIYA_DESCRIPTION = "משרד רואי חשבון ברחוב גלגלי הפלדה 16, הרצליה פיתוח: הנהלת חשבונות, דוחות כספיים, מס ושכר לחברות, עצמאים וסטארטאפים. לתיאום פגישה: 09-958-2211.";
+export const HERZLIYA_TITLE = "המשרד בהרצליה פיתוח: פגישות ושירות | נמרודי ושות׳";
+export const HERZLIYA_DESCRIPTION = "משרד נמרודי ושות׳ ברחוב גלגלי הפלדה 16, הרצליה פיתוח: פגישות במשרד או בשיחת וידאו, וחשבונאות, מס ושכר לעסקים ולעצמאים. לתיאום: 09-958-2211.";
 
 export const Route = createFileRoute("/cpa-herzliya")({
   head: () => ({
@@ -82,7 +82,7 @@ export const Route = createFileRoute("/cpa-herzliya")({
           buildBreadcrumbJsonLd([
             { name: "בית", url: "https://nimrodi.co.il" },
             { name: "שירותים", url: "https://nimrodi.co.il/services" },
-            { name: "רואה חשבון בהרצליה פיתוח", url: "https://nimrodi.co.il/cpa-herzliya" },
+            { name: "המשרד בהרצליה פיתוח", url: "https://nimrodi.co.il/cpa-herzliya" },
           ]),
         ),
       },
@@ -95,7 +95,7 @@ export const Route = createFileRoute("/cpa-herzliya")({
       heroImage={heroImg}
       heroImageAlt="משרד רואי חשבון בהרצליה פיתוח"
       icon={MapPin}
-      eyebrow="רואה חשבון בהרצליה פיתוח"
+      eyebrow="המשרד בהרצליה פיתוח"
       title="שירותי ראיית חשבון, מס וליווי פיננסי בהרצליה פיתוח"
       intro="משרד נמרודי ושות׳ מעניק שירותי חשבונאות, ביקורת, מס וליווי פיננסי לחברות, סטארטאפים, חברות זרות, עצמאים ויחידים. המשרד ממוקם בהרצליה פיתוח, וניתן לקבל שירות בפגישות במשרד או מרחוק, בהתאם לצורך ולהיקף ההתקשרות."
       highlights={[
@@ -114,7 +114,12 @@ export const Route = createFileRoute("/cpa-herzliya")({
       sections={[
         {
           title: "שירותים מקצועיים לחברות ולסטארטאפים",
-          body: "המשרד מעניק לחברות ולסטארטאפים שירותים חשבונאיים ופיננסיים בהתאם לשלב הפעילות, למבנה החברה ולדרישות הדיווח. השירות עשוי לכלול ביקורת דוחות כספיים, דיווח כספי, סוגיות חשבונאיות, ייעוץ מס, הנהלת חשבונות, שכר והכנת מידע להנהלה ולדירקטוריון.",
+          body: (
+            <>
+              המשרד מעניק לחברות ולסטארטאפים שירותים חשבונאיים ופיננסיים בהתאם לשלב הפעילות, למבנה החברה ולדרישות הדיווח. השירות עשוי לכלול ביקורת דוחות כספיים, דיווח כספי, סוגיות חשבונאיות, ייעוץ מס, הנהלת חשבונות, שכר והכנת מידע להנהלה ולדירקטוריון.{" "}
+              <Link to="/" className="font-semibold text-primary underline decoration-gold/60 underline-offset-4">משרד רואי חשבון בהרצליה פיתוח</Link>
+            </>
+          ),
           bullets: [
             "ביקורת דוחות כספיים",
             "דיווח כספי ותקינה חשבונאית",

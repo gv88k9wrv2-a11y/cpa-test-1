@@ -113,7 +113,7 @@ function ContactPage() {
                 to="/cpa-herzliya"
                 className="font-semibold text-primary underline decoration-gold/60 underline-offset-4 hover:decoration-gold"
               >
-                רואה חשבון בהרצליה
+                המשרד בהרצליה פיתוח
               </Link>
               ? בעמוד השירות תמצאו את מלוא המידע על הליווי שלנו באזור.
             </p>

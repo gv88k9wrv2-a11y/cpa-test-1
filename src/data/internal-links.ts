@@ -256,7 +256,7 @@ export const RELATED_SERVICES: Record<string, RelatedService[]> = {
   ],
   "/fractional-cfo": [
     { label: "ביקורת דוחות כספיים", to: "/audit" },
-    { label: "רואה חשבון בהרצליה פיתוח", to: "/cpa-herzliya" },
+    { label: "המשרד בהרצליה פיתוח", to: "/cpa-herzliya" },
     { label: "סטארטאפים וחברות טכנולוגיה", to: "/cpa-startups" },
   ],
   "/cpa-startups": [

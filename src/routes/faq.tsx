@@ -88,7 +88,7 @@ const FAQ_LINKS: Record<string, { label: string; to: string; hash?: string }> = 
     to: "/services",
   },
   "איפה ממוקם המשרד ובאילו אזורים אתם מלווים לקוחות?": {
-    label: "רואה חשבון בהרצליה פיתוח",
+    label: "המשרד בהרצליה פיתוח",
     to: "/cpa-herzliya",
   },
   "אילו שירותים עשוי לכלול ליווי חשבונאי לחברה או לסטארטאפ?": {
