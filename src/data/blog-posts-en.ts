@@ -10,6 +10,7 @@ import imgStartups from "../assets/service-startups.webp";
 export type BlogSectionEn = {
   h: string;
   p: string[];
+  afterTableHeading?: string;
   afterTable?: string[];
   faqs?: boolean;
   /** Optional typed comparison table rendered after the paragraphs. */
@@ -66,7 +67,7 @@ export const BLOG_POSTS_EN: BlogPostEn[] = [
     metaDescription:
       "Israel's Preferred Technological Enterprise (PTE) regime: eligibility tests, reduced corporate tax, Nexus rules, R&D and dividend aspects. Contact us to review.",
     date: "2026-10-19",
-    modifiedDate: "2026-11-25",
+    modifiedDate: "2026-12-25",
     readMin: 11,
     category: "Corporate & Tech Tax",
     image: imgStartups,
@@ -148,6 +149,8 @@ export const BLOG_POSTS_EN: BlogPostEn[] = [
             ],
           ],
         },
+        afterTableHeading: "Preferred Enterprise (non-technological): who is it for?",
+        afterTable: ["The Preferred Enterprise regime under Israel's Law for the Encouragement of Capital Investments may apply to industrial enterprises that meet the statutory eligibility requirements. Unlike the Preferred Technological Enterprise regime, it is not subject to the same tests concerning technological income and intellectual property. Eligibility depends, among other factors, on the enterprise's classification, activities, applicable competitive-enterprise requirements and the rules in force for the relevant tax year. Location may affect the reduced corporate tax rate, as outlined in the table. Industrial activity alone does not guarantee eligibility."],
       },
       {
         h: "Key Criteria for Assessing Preferred Technological Enterprise (PTE) Eligibility",
@@ -191,7 +194,7 @@ export const BLOG_POSTS_EN: BlogPostEn[] = [
       {
         h: "Professional Consultation & Advisory",
         p: [
-          "Evaluating eligibility for tax incentives under Israel's Law for the Encouragement of Capital Investments? Nimrodi & Co. CPAs assists software companies, startups, and technology enterprises in assessing eligibility for Preferred Enterprise and Preferred Technological Enterprise (PTE) regimes, modeling tax impacts, preparing defensible Nexus documentation, and assisting with tax authority interactions, reporting requirements and auditor coordination. See also our [corporate tax consulting and planning](/en/tax-consulting) and [Fractional CFO services](/en/fractional-cfo).",
+          "Evaluating eligibility for tax incentives under Israel's Law for the Encouragement of Capital Investments? Nimrodi & Co. CPAs assists software companies, startups, technology enterprises and industrial enterprises in assessing eligibility for Preferred Enterprise and Preferred Technological Enterprise (PTE) regimes, modeling tax impacts, preparing defensible Nexus documentation, and assisting with tax authority interactions, reporting requirements and auditor coordination. See also our [corporate tax consulting and planning](/en/tax-consulting) and [Fractional CFO services](/en/fractional-cfo).",
           "**Phone:** 09-958-2211 · **Email:** office@nimrodi.co.il · **Address:** 16 Galgalei HaPlada St., Herzliya Pituach 4672216, Israel",
         ],
       },

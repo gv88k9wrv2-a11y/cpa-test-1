@@ -15,6 +15,10 @@ export const Route = createFileRoute("/sitemap.xml")({
   server: {
     handlers: {
       GET: async () => {
+        const [{ BLOG_POSTS }, { BLOG_POSTS_EN }] = await Promise.all([
+          import("../data/blog-posts"),
+          import("../data/blog-posts-en"),
+        ]);
         const entries: SitemapEntry[] = [
           { path: "/", en: "/en", changefreq: "weekly", priority: "1.0" },
           { path: "/services", en: "/en/services", changefreq: "monthly", priority: "0.9" },
@@ -164,9 +168,16 @@ export const Route = createFileRoute("/sitemap.xml")({
                 `    <xhtml:link rel="alternate" hreflang="x-default" href="${BASE_URL}${e.path}"/>`,
               ]
             : [];
+          const post = loc.startsWith("/en/blog/")
+            ? BLOG_POSTS_EN.find((post) => post.slug === loc.slice("/en/blog/".length))
+            : loc.startsWith("/blog/")
+              ? BLOG_POSTS.find((post) => post.slug === loc.slice("/blog/".length))
+              : undefined;
+          const lastmod = post ? post.modifiedDate ?? post.date : undefined;
           return [
             `  <url>`,
             `    <loc>${BASE_URL}${loc}</loc>`,
+            lastmod && /^\d{4}-\d{2}-\d{2}$/.test(lastmod) ? `    <lastmod>${lastmod}</lastmod>` : null,
             e.changefreq ? `    <changefreq>${e.changefreq}</changefreq>` : null,
             e.priority ? `    <priority>${e.priority}</priority>` : null,
             ...alt,

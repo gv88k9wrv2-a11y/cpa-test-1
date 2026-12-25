@@ -202,7 +202,7 @@ function BlogPostPage() {
               })}
             </span>
             <span aria-hidden="true">·</span>
-            {post.modifiedDate ? <span>{post.slug === "preferred-technological-enterprise" ? "עודכן לאחרונה: 25 בנובמבר 2026" : <>עודכן: {new Date(post.modifiedDate).toLocaleDateString("he-IL", { month: "long", year: "numeric" })}</>}</span> : null}
+            {post.modifiedDate ? <span>{post.slug === "preferred-technological-enterprise" ? "עודכן לאחרונה: 25 בדצמבר 2026" : <>עודכן: {new Date(post.modifiedDate).toLocaleDateString("he-IL", { month: "long", year: "numeric" })}</>}</span> : null}
             <span className="inline-flex items-center gap-1.5">
               <Clock className="h-3.5 w-3.5" aria-hidden />
               {post.readMin} דק׳ קריאה
@@ -249,6 +249,9 @@ function BlogPostPage() {
                       })}</tr>)}</tbody>
                     </table>
                   </div>
+                ) : null}
+                {s.afterTableHeading ? (
+                  <h2 className="mt-8 font-display text-2xl font-bold text-primary">{s.afterTableHeading}</h2>
                 ) : null}
                 {s.afterTable?.map((para, index) => (
                   <p key={index} className="mt-4 whitespace-pre-line leading-relaxed text-muted-foreground">

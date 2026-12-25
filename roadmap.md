@@ -1,5 +1,7 @@
 # Requested updates
 
+- [x] Dec 25 PTE + sitemap lastmod: exact bilingual post-table heading/paragraph and industrial-enterprise contact wording; fixed December 25 update labels with original October 19 publication dates. Article-only sitemap dates use each URL’s own language catalog and modifiedDate ?? date; 71 existing URLs and all other XML fields preserved. QA: 66 tests, automatic TypeScript and production build pass; no publication.
+
 - [x] Dec 17 PTE SEO micro-fix: exact HE/EN rendered search/social metadata, November 25 modification date and single fixed update label verified in two timezones. Original October 19 publication dates, relocation labels, other EN social titles, FAQ schema and PTE CTA preserved. All 65 tests pass; automatic TypeScript/build OK. No publication.
 
 - [x] Dec 16 SEO micro-fix: exact requested metadata on six pages and matching OG/Twitter; removed only shared business aggregateRating, preserving visible reviews and all other root code. Six pages return 200 with metadata parity and unchanged canonicals/alternates. Retired two obsolete editorial metadata tests superseded by this request; all 64 remaining tests pass and automatic build OK. Exact supplied descriptions retained, including five below the standing 150-character minimum. No standalone typecheck/build run under environment restrictions; no publication.

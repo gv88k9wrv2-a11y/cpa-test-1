@@ -8,7 +8,7 @@ test("PTE articles retain publication dates and use the approved SEO update", ()
   const en = BLOG_POSTS_EN.find(p => p.slug === "preferred-technological-enterprise");
   for (const post of [he, en]) {
     expect(post?.date).toBe("2026-10-19");
-    expect(post?.modifiedDate).toBe("2026-11-25");
+    expect(post?.modifiedDate).toBe("2026-12-25");
   }
   expect(he?.metaTitle).toBe("מפעל טכנולוגי מועדף (PTE) ומפעל מועדף: תנאי זכאות | נמרודי ושות׳");
   expect(he?.metaDescription).toBe("מפעל טכנולוגי מועדף (PTE) ומפעל מועדף: תנאי זכאות, מס חברות מופחת, נוסחת Nexus, מיסוי דיבידנד ודרישות מו״פ. לבדיקת התאמה לפי נסיבות החברה ושנת המס פנו אלינו.");
